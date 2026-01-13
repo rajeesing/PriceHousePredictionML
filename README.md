@@ -105,19 +105,3 @@ Built with ❤️ by [Rajeev](https://github.com/rajeesing)
 Feedback, suggestions, or collaborations? Open an issue or connect on LinkedIn!
 
 #MachineLearning #DataScience #Python #Flask #ScikitLearn #HousePricePrediction
-```
-
-### Quick tips before committing:
-
-- Upload a screenshot of your running app (form + a sample prediction) and replace the placeholder image link.
-- Create a `requirements.txt` file with:
-  ```
-  flask
-  scikit-learn
-  pandas
-  numpy
-  ```
-- If you rename `predict.py` to `app.py` (common convention), update the run command in README.
-- Add badges later (stars, license, python version) once the repo grows.
-
-This README makes your project look polished, professional, and beginner-friendly while showing good ML/web dev practices. Push it and share on LinkedIn again — it'll look much better now! 🚀
