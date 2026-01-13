@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Property Information</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: white;
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #2c3e50;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 1.6rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #34495e;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #dfe6e9;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #636e72;
+      box-shadow: 0 0 0 3px rgba(99,110,114,0.15);
+    }
+
+    input::placeholder {
+      color: #b2bec3;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #2d3436;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 1.5rem;
+    }
+
+    .btn:hover {
+      background: #1e272e;
+    }
+
+    .alert {
+  padding: 20px;
+  background-color: #f44336;
+  color: white;
+}
+
+.closebtn {
+  margin-left: 15px;
+  color: white;
+  font-weight: bold;
+  float: right;
+  font-size: 22px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.closebtn:hover {
+  color: black;
+}
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Property Details</h2>
+
+    <form>
+      <div class="form-group">
+        <label for="place">Location / Place</label>
+        <input type="text" id="place" name="place" placeholder="e.g. Chicago, IL" required>
+      </div>
+
+      <div class="form-group">
+        <label for="sqft">Square Feet</label>
+        <input type="number" id="sqft" name="sqft" placeholder="e.g. 1850" min="100" required>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age of Property (years)</label>
+        <input type="number" id="age" name="age" placeholder="e.g. 12" min="0" required>
+      </div>
+
+      <div class="form-group">
+        <label for="bedrooms">Number of Bedrooms</label>
+        <input type="number" id="bedrooms" name="bedrooms" placeholder="e.g. 3" min="1" max="20" required>
+      </div>
+
+      <button id="btn-submit" type="submit" class="btn">Submit</button>
+    </form>
+  </div>
+<script>
+
+    $("#btn-submit").click(function(){
+            let apiUrl = 'http://localhost:5000/predict';
+
+
+         const postData = JSON.stringify({
+            "location":$("#place").val(),
+            "area": parseInt($("#sqft").val()),
+            "bedrooms": parseInt($("#bedrooms").val()),
+            "age": parseInt($("#age").val())
+        });
+
+            fetch(apiUrl, {
+                method: 'POST', // Specify the method
+                headers: {
+                    'Content-Type': 'application/json' // Set the content type header
+                },
+                body: postData // Attach the JSON payload to the request body
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok: ' + response.statusText);
+                }
+                return response.json(); // Parse the response body as JSON
+            })
+            .then(data => {
+                // Handle the successful response data
+                alert('Based on trained model, predicted price is $' + formatNumberWithCommas(data.predicted_value));
+            })
+            .catch(error => {
+                // Handle any errors during the fetch operation
+                alert('An error occurred. '+error);
+            })
+    });
+  function formatNumberWithCommas(number) {
+  return new Intl.NumberFormat('en-US').format(number);
+}
+</script>
+</body>
+</html>
